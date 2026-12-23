@@ -233,12 +233,21 @@
 
     .reels-label { max-width:1400px; margin:0 auto 20px; }
     .reels-label span { font-family:var(--sans); font-size:10px; letter-spacing:.3em; text-transform:uppercase; color:#bbb; }
+    .reels-controls { display:flex; align-items:center; gap:8px; }
+    .reels-controls span { margin-right:auto; }
+    .reels-controls button {
+      width:40px; height:40px; border:1px solid currentColor; border-radius:50%;
+      background:transparent; color:var(--ink); font-size:20px; cursor:pointer;
+    }
+    .reels-controls button:disabled { opacity:.25; cursor:default; }
     .reels-scroll {
       max-width:1400px; margin:0 auto; display:flex; gap:14px;
       overflow-x:auto; padding-bottom:12px; scrollbar-width:none;
     }
     .reels-scroll::-webkit-scrollbar{ display:none; }
+    .reel-item:focus-visible { outline:3px solid white; outline-offset:-4px; }
     .reel-item {
+      border:0; padding:0;
       flex:0 0 190px; aspect-ratio:9/16; background:#e0ddd9;
       position:relative; overflow:hidden; cursor:pointer;
       display:flex; align-items:center; justify-content:center;
@@ -298,7 +307,8 @@
     .photo-grid { max-width:1400px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
     @media(max-width:900px){ .photo-grid{ grid-template-columns:repeat(2,1fr); } }
     @media(max-width:480px){ .photo-grid{ grid-template-columns:1fr; } }
-    .photo-item { overflow:hidden; cursor:pointer; aspect-ratio:2/3; }
+    .photo-item { overflow:hidden; cursor:pointer; aspect-ratio:24/25; }
+    @media(max-width:480px){ .photo-item { aspect-ratio:2/3; } }
     .photo-item img { width:100%; height:100%; display:block; object-fit:cover; object-position:center center; transition:transform .6s cubic-bezier(.16,1,.3,1); }
     .photo-item:hover img { transform:scale(1.04); }
 
@@ -336,7 +346,7 @@
     .brands-header .section-label { color:#aaa; }
     .brands-header .section-title { color:var(--ink); }
     .brands-track-wrap { overflow:hidden; }
-    .brands-track { display:flex; gap:80px; align-items:center; width:max-content; animation:marquee 28s linear infinite; will-change:transform; }
+    .brands-track { display:flex; gap:80px; align-items:center; width:max-content; padding-right:80px; animation:marquee 44s linear infinite; will-change:transform; }
     .brands-track:hover { animation-play-state:paused; }
     @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
     .brand-logo {
@@ -382,7 +392,10 @@
       transition:transform .5s cubic-bezier(.16,1,.3,1);
     }
     .video-popup-bg.open .video-popup { transform:scale(1) translateY(0); }
-    .video-popup-bg.reel-mode .video-popup { max-width:420px; }
+    .video-popup-bg.reel-mode .video-popup { max-width:420px; max-width:min(420px, calc((100dvh - 144px) * .5625)); }
+    .reel-link { color:var(--white); font-size:14px; }
+    .video-popup-bg.reel-mode .video-popup-info { padding:16px 20px; }
+    .video-popup-bg.reel-mode .video-popup-close { background:#111; color:white; padding:8px; z-index:1; }
     .video-popup-player { width:100%; aspect-ratio:16/9; background:#000; }
     .video-popup-bg.reel-mode .video-popup-player { aspect-ratio:9/16; }
     .video-popup-player video, .video-popup-player iframe { width:100%; height:100%; display:block; border:none; }
@@ -624,51 +637,72 @@
   </div>
 
   <!-- Reels verticali -->
-  <div class="reels-label reveal"><span>Reels</span></div>
+  <div class="reels-label reels-controls reveal">
+    <span>Reels</span>
+    <button type="button" id="reels-prev" aria-label="Reel precedente">←</button>
+    <button type="button" id="reels-next" aria-label="Reel successivo">→</button>
+  </div>
   <div class="reels-scroll reveal" style="transition-delay:.1s">
-    <div class="reel-item" data-src="https://youtube.com/shorts/uom7lDjILl0" data-title="Tedua">
+    <button type="button" class="reel-item" data-src="https://youtube.com/shorts/muPCHBO8grU" data-title="Tedua">
       <img class="reel-preview" src="media/reels/copertine/tedua.webp" alt="Tedua live Milano maggio 2026 — foto Aurora Merenda" loading="lazy"/>
-      <div class="reel-dim"></div>
-      <div class="reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+      <span class="reel-dim"></span>
+      <span class="reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></span>
       <span class="reel-lbl">Tedua</span>
-    </div>
-    <div class="reel-item" data-src="https://youtube.com/shorts/IhaH6q6mq5k" data-title="Alfa">
+    </button>
+    <button type="button" class="reel-item" data-src="https://youtube.com/shorts/IhaH6q6mq5k" data-title="Alfa">
       <img class="reel-preview" src="media/reels/copertine/alfa.webp" alt="Alfa live Unipol Forum Milano aprile 2026 — foto Aurora Merenda" loading="lazy"/>
-      <div class="reel-dim"></div>
-      <div class="reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+      <span class="reel-dim"></span>
+      <span class="reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></span>
       <span class="reel-lbl">Alfa</span>
-    </div>
-    <div class="reel-item" data-src="https://youtube.com/shorts/lHVMa8xXVv4" data-title="Olly">
+    </button>
+    <button type="button" class="reel-item" data-src="https://youtube.com/shorts/lHVMa8xXVv4" data-title="Olly">
       <img class="reel-preview" src="media/reels/copertine/olly.webp" alt="Olly live — foto Aurora Merenda" loading="lazy"/>
-      <div class="reel-dim"></div>
-      <div class="reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+      <span class="reel-dim"></span>
+      <span class="reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></span>
       <span class="reel-lbl">Olly</span>
-    </div>
-    <div class="reel-item" data-src="https://youtube.com/shorts/diWv0JEB76s" data-title="Frah Quintale">
+    </button>
+    <button type="button" class="reel-item" data-src="https://youtube.com/shorts/diWv0JEB76s" data-title="Frah Quintale">
       <img class="reel-preview" src="media/reels/copertine/frah-quintale.webp" alt="Frah Quintale live Unipol Forum Milano aprile 2026 — foto Aurora Merenda" loading="lazy"/>
-      <div class="reel-dim"></div>
-      <div class="reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+      <span class="reel-dim"></span>
+      <span class="reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></span>
       <span class="reel-lbl">Frah Quintale</span>
-    </div>
-    <div class="reel-item" data-src="https://youtube.com/shorts/uox5_m9i5ec" data-title="Kid Yugi">
+    </button>
+    <button type="button" class="reel-item" data-src="https://youtube.com/shorts/uox5_m9i5ec" data-title="Kid Yugi">
       <img class="reel-preview" src="media/reels/copertine/kid-yugi.webp" alt="Kid Yugi dal vivo — copertina del reel" loading="lazy"/>
-      <div class="reel-dim"></div>
-      <div class="reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+      <span class="reel-dim"></span>
+      <span class="reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></span>
       <span class="reel-lbl">Kid Yugi</span>
-    </div>
-    <div class="reel-item" data-src="https://youtube.com/shorts/HMvfWbhFbrE" data-title="Gabry Ponte">
-      <img class="reel-preview" src="media/reels/copertine/gabry-ponte.webp" alt="Gabry Ponte live San Siro Milano giugno 2026 — foto Aurora Merenda" loading="lazy"/>
-      <div class="reel-dim"></div>
-      <div class="reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-      <span class="reel-lbl">Gabry Ponte</span>
-    </div>
-
-    <div class="reel-item" data-src="https://youtube.com/shorts/nEoKef34q3Y" data-title="Sayf">
+    </button>
+    <button type="button" class="reel-item" data-src="https://youtube.com/shorts/EZdaCS0BI0k" data-title="Artie Five">
+      <img class="reel-preview" src="media/reels/copertine/artie-five.webp" alt="Artie Five dal vivo — copertina del reel" loading="lazy"/>
+      <span class="reel-dim"></span>
+      <span class="reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></span>
+      <span class="reel-lbl">Artie Five</span>
+    </button>
+    <button type="button" class="reel-item" data-src="https://youtube.com/shorts/nEoKef34q3Y" data-title="Sayf">
       <img class="reel-preview" src="media/reels/copertine/sayf.webp" alt="Sayf live Milano maggio 2026 — foto Aurora Merenda" loading="lazy"/>
-      <div class="reel-dim"></div>
-      <div class="reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+      <span class="reel-dim"></span>
+      <span class="reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></span>
       <span class="reel-lbl">Sayf</span>
-    </div>
+    </button>
+    <button type="button" class="reel-item" data-src="https://youtube.com/shorts/IJjGO4NZg_U" data-title="Irama">
+      <img class="reel-preview" src="media/reels/copertine/irama.webp" alt="Irama dal vivo — copertina del reel" loading="lazy"/>
+      <span class="reel-dim"></span>
+      <span class="reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></span>
+      <span class="reel-lbl">Irama</span>
+    </button>
+    <button type="button" class="reel-item" data-src="https://youtube.com/shorts/uz4gItaNvJk" data-title="Shiva">
+      <img class="reel-preview" src="media/reels/copertine/shiva.webp" alt="Shiva dal vivo — copertina del reel" loading="lazy"/>
+      <span class="reel-dim"></span>
+      <span class="reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></span>
+      <span class="reel-lbl">Shiva</span>
+    </button>
+    <button type="button" class="reel-item" data-src="https://youtube.com/shorts/HMvfWbhFbrE" data-title="Gabry Ponte">
+      <img class="reel-preview" src="media/reels/copertine/gabry-ponte.webp" alt="Gabry Ponte live San Siro Milano giugno 2026 — foto Aurora Merenda" loading="lazy"/>
+      <span class="reel-dim"></span>
+      <span class="reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></span>
+      <span class="reel-lbl">Gabry Ponte</span>
+    </button>
   </div>
 
   <!-- Divisore -->
@@ -722,15 +756,18 @@
     <h2 class="section-title reveal">Foto</h2>
   </div>
   <div class="photo-grid">
-    <div class="photo-item reveal-scale"><img src="media/images/kid-yugi.webp" alt="Kid Yugi canta sul palco sotto luci rosse" width="1067" height="1600" loading="lazy" decoding="async"/></div>
-    <div class="photo-item reveal-scale" style="transition-delay:.04s"><img src="media/images/sayf.webp" alt="Sayf sorride con gli occhiali da sole davanti a una parete di loghi" width="900" height="1600" loading="lazy" decoding="async"/></div>
-    <div class="photo-item reveal-scale" style="transition-delay:.08s"><img src="media/images/olly1.webp" alt="Olly sul palco con un gilet di jeans" width="1067" height="1600" loading="lazy" decoding="async"/></div>
-    <div class="photo-item reveal-scale"><img src="media/images/frah-quintale.webp" alt="Frah Quintale canta con una maglietta verde" width="900" height="1600" loading="lazy" decoding="async"/></div>
-    <div class="photo-item reveal-scale" style="transition-delay:.04s"><img src="media/images/ernia.webp" alt="Primo piano di Ernia sul palco sotto una luce arancione" width="900" height="1600" loading="lazy" decoding="async"/></div>
-    <div class="photo-item reveal-scale" style="transition-delay:.08s"><img src="media/images/marracash.webp" alt="Marracash in completo blu sul palco illuminato di verde" width="1066" height="1600" loading="lazy" decoding="async"/></div>
-    <div class="photo-item reveal-scale"><img src="media/images/gue.webp" alt="Gué in concerto con una giacca blu" width="1024" height="1536" loading="lazy" decoding="async"/></div>
-    <div class="photo-item reveal-scale" style="transition-delay:.04s"><img src="media/images/alfa.webp" alt="Alfa suona una chitarra elettrica arancione dal vivo" width="1066" height="1600" loading="lazy" decoding="async"/></div>
-    <div class="photo-item reveal-scale" style="transition-delay:.08s"><img src="media/images/blanco.webp" alt="Blanco canta a braccia aperte sotto luci blu" width="900" height="1600" loading="lazy" decoding="async"/></div>
+    <div class="photo-item reveal-scale"><img src="media/images/thumbs/kid-yugi.webp" data-full="media/images/kid-yugi.webp" alt="Kid Yugi canta sul palco sotto luci rosse" loading="lazy" decoding="async"/></div>
+    <div class="photo-item reveal-scale" style="transition-delay:.04s"><img src="media/images/thumbs/sayf.webp" data-full="media/images/sayf.webp" alt="Sayf sorride con gli occhiali da sole davanti a una parete di loghi" loading="lazy" decoding="async"/></div>
+    <div class="photo-item reveal-scale" style="transition-delay:.08s"><img src="media/images/thumbs/olly1.webp" data-full="media/images/olly1.webp" alt="Olly sul palco con un gilet di jeans" loading="lazy" decoding="async"/></div>
+    <div class="photo-item reveal-scale"><img src="media/images/thumbs/artie-five.webp" data-full="media/images/artie-five.webp" alt="Artie Five in giacca rossa sotto le luci del palco" loading="lazy" decoding="async"/></div>
+    <div class="photo-item reveal-scale" style="transition-delay:.04s"><img src="media/images/thumbs/frah-quintale.webp" data-full="media/images/frah-quintale.webp" alt="Frah Quintale canta con una maglietta verde" loading="lazy" decoding="async"/></div>
+    <div class="photo-item reveal-scale" style="transition-delay:.08s"><img style="object-position:50% 29%" src="media/images/thumbs/shiva.webp" data-full="media/images/shiva.webp" alt="Shiva sul palco in giacca argentata davanti al pubblico" loading="lazy" decoding="async"/></div>
+    <div class="photo-item reveal-scale"><img style="object-position:50% 37%" src="media/images/thumbs/alfa.webp" data-full="media/images/alfa.webp" alt="Alfa suona una chitarra elettrica arancione dal vivo" loading="lazy" decoding="async"/></div>
+    <div class="photo-item reveal-scale" style="transition-delay:.04s"><img style="object-position:50% 39%" src="media/images/thumbs/ernia.webp" data-full="media/images/ernia.webp" alt="Primo piano di Ernia sul palco sotto una luce arancione" loading="lazy" decoding="async"/></div>
+    <div class="photo-item reveal-scale" style="transition-delay:.08s"><img style="object-position:50% 37%" src="media/images/thumbs/blanco.webp" data-full="media/images/blanco.webp" alt="Blanco canta a braccia aperte sotto luci blu" loading="lazy" decoding="async"/></div>
+    <div class="photo-item reveal-scale"><img src="media/images/thumbs/gue.webp" data-full="media/images/gue.webp" alt="Gué in concerto con una giacca blu" loading="lazy" decoding="async"/></div>
+    <div class="photo-item reveal-scale" style="transition-delay:.04s"><img style="object-position:50% 33%" src="media/images/thumbs/ritratto.webp" data-full="media/images/ritratto.webp" alt="Ritratto in bianco e nero di un cantante con il microfono" loading="lazy" decoding="async"/></div>
+    <div class="photo-item reveal-scale" style="transition-delay:.08s"><img src="media/images/thumbs/marracash.webp" data-full="media/images/marracash.webp" alt="Marracash in completo blu sul palco illuminato di verde" loading="lazy" decoding="async"/></div>
   </div>
 </section>
 
@@ -756,24 +793,20 @@
   </div>
   <div class="brands-track-wrap reveal">
     <div class="brands-track">
-      <img src="images/1.png" class="brand-logo" alt="Brand"/>
-      <img src="images/2.png" class="brand-logo" alt="Brand"/>
-      <img src="images/3.png" class="brand-logo" alt="Brand"/>
-      <img src="images/4.png" class="brand-logo" alt="Brand"/>
-      <img src="images/5.png" class="brand-logo" alt="Brand"/>
-      <img src="images/6.png" class="brand-logo" alt="Brand"/>
-      <img src="images/7.png" class="brand-logo" alt="Brand"/>
-      <img src="images/8.png" class="brand-logo" alt="Brand"/>
-      <img src="images/9.png" class="brand-logo" alt="Brand"/>
-      <img src="images/1.png" class="brand-logo" alt="Brand"/>
-      <img src="images/2.png" class="brand-logo" alt="Brand"/>
-      <img src="images/3.png" class="brand-logo" alt="Brand"/>
-      <img src="images/4.png" class="brand-logo" alt="Brand"/>
-      <img src="images/5.png" class="brand-logo" alt="Brand"/>
-      <img src="images/6.png" class="brand-logo" alt="Brand"/>
-      <img src="images/7.png" class="brand-logo" alt="Brand"/>
-      <img src="images/8.png" class="brand-logo" alt="Brand"/>
-      <img src="images/9.png" class="brand-logo" alt="Brand"/>
+      <img src="images/1.webp" class="brand-logo" alt="Sanremo" width="90" height="90" loading="lazy"/>
+      <img src="images/unipol-arena.webp" class="brand-logo" alt="Unipol Arena" width="132" height="90" loading="lazy"/>
+      <img src="images/2.webp" class="brand-logo" alt="Ferrari" width="90" height="90" loading="lazy"/>
+      <img src="images/3.webp" class="brand-logo" alt="Magna Graecia Film Festival" width="90" height="90" loading="lazy"/>
+      <img src="images/dome.webp" class="brand-logo" alt="Unipol Dome" width="132" height="90" loading="lazy"/>
+      <img src="images/4.webp" class="brand-logo" alt="Real Talk" width="90" height="90" loading="lazy"/>
+      <img src="images/5.webp" class="brand-logo" alt="RCF" width="90" height="90" loading="lazy"/>
+      <img src="images/la-bottega-dei-briganti.webp" class="brand-logo" alt="La Bottega dei Briganti" width="132" height="90" loading="lazy"/>
+      <img src="images/6.webp" class="brand-logo" alt="Frozen Club" width="90" height="90" loading="lazy"/>
+      <img src="images/7.webp" class="brand-logo" alt="Italghisa" width="90" height="90" loading="lazy"/>
+      <img src="images/stadio.webp" class="brand-logo" alt="Stadio" width="90" height="90" loading="lazy"/>
+      <img src="images/8.webp" class="brand-logo" alt="Doppio Malto" width="90" height="90" loading="lazy"/>
+      <img src="images/unipol-forum.webp" class="brand-logo" alt="Unipol Forum" width="132" height="90" loading="lazy"/>
+      <img src="images/9.webp" class="brand-logo" alt="Technogym" width="90" height="90" loading="lazy"/>
     </div>
   </div>
 </section>
@@ -935,7 +968,13 @@
   function openReelPopup(item) {
     const src = item.dataset.src || '';
     popupTitle.textContent = item.dataset.title || '';
-    popupDesc.textContent = '';
+    const link = document.createElement('a');
+    link.className = 'reel-link';
+    link.href = src;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'Apri su YouTube ↗';
+    popupDesc.replaceChildren(link);
     let html = '';
     if (src.includes('youtube.com') || src.includes('youtu.be')) {
       const id = (src.match(/shorts\/([^?&/]+)/) ||
@@ -956,6 +995,56 @@
   }
 
   document.querySelectorAll('.video-card').forEach(c => c.addEventListener('click', () => openPopup(c)));
+  // Repeat the sequence once for a seamless loop.
+  const brands = document.querySelector('.brands-track');
+  for (const logo of [...brands.children]) {
+    const copy = logo.cloneNode();
+    copy.alt = '';
+    brands.append(copy);
+  }
+
+  // REELS
+  const reels = document.querySelector('.reels-scroll');
+  const prevReel = document.getElementById('reels-prev');
+  const nextReel = document.getElementById('reels-next');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function updateReelControls() {
+    prevReel.disabled = reels.scrollLeft <= 1;
+    nextReel.disabled = reels.scrollLeft + reels.clientWidth >= reels.scrollWidth - 1;
+  }
+  function stepReel(direction) {
+    const step = reels.children[1].offsetLeft - reels.children[0].offsetLeft;
+    reels.scrollBy({ left: direction * step, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+  }
+  prevReel.addEventListener('click', () => stepReel(-1));
+  nextReel.addEventListener('click', () => stepReel(1));
+  reels.addEventListener('scroll', updateReelControls);
+  new ResizeObserver(updateReelControls).observe(reels);
+
+  // Scroll only at the edges, leaving the middle still for selection.
+  let edgeTimer;
+  let edgeDirection = 0;
+  function stopReels() {
+    clearInterval(edgeTimer);
+    edgeDirection = 0;
+  }
+  reels.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || reducedMotion.matches || e.buttons) return stopReels();
+    const { left, right } = reels.getBoundingClientRect();
+    const direction = e.clientX < left + 52 ? -1 : e.clientX > right - 52 ? 1 : 0;
+    if (direction === edgeDirection) return;
+    stopReels();
+    if (!direction) return;
+    edgeDirection = direction;
+    edgeTimer = setInterval(() => {
+      if (direction < 0 ? prevReel.disabled : nextReel.disabled) return stopReels();
+      reels.scrollLeft += direction * 5;
+    }, 16);
+  });
+  reels.addEventListener('pointerleave', stopReels);
+  reels.addEventListener('pointerdown', stopReels);
+  window.addEventListener('blur', stopReels);
+
   document.querySelectorAll('.reel-item').forEach(r => r.addEventListener('click', () => openReelPopup(r)));
 
   // PHOTO LIGHTBOX
@@ -964,7 +1053,8 @@
   document.querySelectorAll('.photo-item img').forEach(img => {
     img.addEventListener('click', (e) => {
       e.stopPropagation();
-      lightboxImg.src = img.src;
+      lightboxImg.src = img.dataset.full;
+      lightboxImg.alt = img.alt;
       lightboxBg.classList.add('open');
       document.body.style.overflow = 'hidden';
     });
